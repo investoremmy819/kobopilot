@@ -1,0 +1,38 @@
+{
+  "name": "kobopilot",
+  "version": "0.2.0",
+  "description": "KoboPilot - an AI agent on Telegram that creates self-custody wallets and pays Nigerian bills in stablecoins through AbaPay, with PIN approval on every payment.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "bot": "npm run build:webapp && tsx src/server/bot.ts",
+    "build:webapp": "esbuild webapp/app.ts --bundle --format=esm --minify --target=es2020 --outfile=public/app.js",
+    "start": "tsx src/agent.ts",
+    "agent-wallet": "tsx src/agent-wallet.ts",
+    "register": "tsx src/register.ts",
+    "self:status": "tsx src/self-status.ts",
+    "self:init": "tsx src/self-register.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "latest",
+    "@modelcontextprotocol/sdk": "latest",
+    "@selfxyz/agent-sdk": "latest",
+    "dotenv": "^16.4.5",
+    "express": "^5.3.0",
+    "grammy": "^1.48.0",
+    "qrcode": "^1.5.4",
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.0.0",
+    "@types/qrcode": "^1.5.6",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

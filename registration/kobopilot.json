@@ -1,0 +1,21 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "KoboPilot",
+  "description": "KoboPilot is an AI payments agent for Nigeria that anyone can use on Telegram. It creates a self-custody stablecoin wallet on Celo for each user. The wallet is generated on the user's own phone, and KoboPilot never holds anyone's private key. It helps users fund the wallet with USDT or USDC. Then it pays bills from plain-language requests like \"Buy ₦1,000 MTN airtime for 0803…\" or \"Renew my DStv Compact\": airtime, mobile data, electricity tokens, cable TV, school fees, scheduled and batch payments, all settled through AbaPay. Each user sets an on-chain spending limit and approves every payment with their own PIN, and the AI model never sees PINs or keys. KoboPilot's own wallet is verified as human-backed with Self Agent ID. KoboPilot charges no fee; AbaPay's standard pricing applies.",
+  "image": "https://REPLACE-WITH-YOUR-HOST/kobopilot-logo.png",
+  "services": [
+    {
+      "name": "agentWallet",
+      "endpoint": "eip155:42220:0x0158b9CDB6E739263DD87a685Da4FbeFe469A89f"
+    }
+  ],
+  "x402Support": false,
+  "active": true,
+  "registrations": [
+    {
+      "agentId": 10343,
+      "agentRegistry": "eip155:42220:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432"
+    }
+  ],
+  "supportedTrust": ["reputation"]
+}

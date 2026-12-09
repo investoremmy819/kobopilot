@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+    <title>KoboPilot Wallet</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+      :root {
+        --bg: var(--tg-theme-bg-color, #fff);
+        --text: var(--tg-theme-text-color, #111);
+        --hint: var(--tg-theme-hint-color, #888);
+        --btn: var(--tg-theme-button-color, #2481cc);
+        --btn-text: var(--tg-theme-button-text-color, #fff);
+        --card: var(--tg-theme-secondary-bg-color, #f2f2f6);
+        --danger: #d33;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: 16px; background: var(--bg); color: var(--text); font: 15px/1.45 -apple-system, system-ui, sans-serif; }
+      h1 { font-size: 20px; margin: 4px 0 12px; }
+      h2 { font-size: 16px; margin: 0 0 8px; }
+      .card { background: var(--card); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+      .hint { color: var(--hint); font-size: 13px; }
+      .mono { font-family: ui-monospace, Menlo, monospace; word-break: break-all; font-size: 13px; }
+      button { width: 100%; padding: 12px; margin-top: 8px; border: 0; border-radius: 10px; background: var(--btn); color: var(--btn-text); font-size: 15px; font-weight: 600; }
+      button.secondary { background: transparent; color: var(--btn); border: 1px solid var(--btn); }
+      button.danger { background: transparent; color: var(--danger); border: 1px solid var(--danger); }
+      button:disabled { opacity: .5; }
+      input, select { width: 100%; padding: 11px; margin-top: 6px; border-radius: 10px; border: 1px solid var(--hint); background: var(--bg); color: var(--text); font-size: 16px; }
+      .row { display: flex; justify-content: space-between; padding: 4px 0; }
+      .warn { background: #fff4d6; color: #6b4e00; border-radius: 10px; padding: 10px; font-size: 13px; margin: 8px 0; }
+      .error { color: var(--danger); margin-top: 8px; }
+      .ok { color: #1a8f3c; margin-top: 8px; }
+      img.qr { display: block; margin: 8px auto; width: 200px; height: 200px; background: #fff; padding: 8px; border-radius: 8px; }
+      label { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; font-size: 14px; }
+      label input { width: auto; margin-top: 3px; }
+    </style>
+  </head>
+  <body>
+    <div id="app"><p class="hint">Loading…</p></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
