@@ -34,6 +34,14 @@ export async function listTools(): Promise<Tool[]> {
 }
 
 export async function callTool(name: string, args: Record<string, unknown>): Promise<{ text: string; isError: boolean }> {
+  const first = await callToolOnce(name, args);
+  // One retry on a network error (slow/flaky connections). Payments carry an
+  // idempotency_key, so a retry can never pay twice.
+  if (first.isError && first.text.startsWith("AbaPay call failed")) return callToolOnce(name, args);
+  return first;
+}
+
+async function callToolOnce(name: string, args: Record<string, unknown>): Promise<{ text: string; isError: boolean }> {
   try {
     const res = await (await mcp()).callTool({ name, arguments: args });
     // Keep text only; AbaPay also returns a receipt image, which would flood the chat as base64.

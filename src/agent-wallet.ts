@@ -194,11 +194,58 @@ async function swap(amountArg: string | undefined, tokenArg: string | undefined)
   await info();
 }
 
+// Withdraw to a Nigerian bank account via AbaPay's pay_bank_transfer (Self-verified agents only).
+// Everything sensitive (account number, PIN) is typed by the human at the prompt.
+async function withdraw() {
+  if (!process.env.ABAPAY_API_KEY) throw new Error("Link the wallet first: npm run agent-wallet link");
+  const { callTool } = await import("./server/abapay.js");
+  const { randomUUID } = await import("node:crypto");
+
+  const search = await ask("Bank name (e.g. opay, access, gtbank, kuda): ");
+  const banks = await callTool("list_banks", { search });
+  if (banks.isError) throw new Error(banks.text);
+  console.log(`\n${banks.text}\n`);
+  const bank_code = await ask("Bank code from the list above: ");
+  const account_number = await ask("10-digit account number: ");
+  if (!/^\d{10}$/.test(account_number)) throw new Error("Account number must be 10 digits.");
+  const amountStr = await ask("Amount in naira (whole naira, at least 100): ");
+  const amount_ngn = Number(amountStr);
+  if (!Number.isInteger(amount_ngn) || amount_ngn < 100) throw new Error("Amount must be a whole number of naira, at least 100.");
+
+  console.log("\n──────── BANK WITHDRAWAL ────────");
+  console.log(`Bank code:      ${bank_code}`);
+  console.log(`Account number: ${account_number}`);
+  console.log(`Amount:         ₦${amount_ngn.toLocaleString("en-NG")}  (paid in ${token.symbol} from ${account().address})`);
+  console.log("AbaPay checks the account name before any money moves and shows it in the result.");
+  const ok = await ask('Real money will be sent. Type "yes" to continue: ');
+  if (ok !== "yes") return console.log("Cancelled.");
+  const pin = await askHidden("AbaPay PIN: ");
+
+  const r = await callTool("pay_bank_transfer", {
+    api_key: process.env.ABAPAY_API_KEY,
+    pin,
+    idempotency_key: randomUUID(),
+    bank_code,
+    account_number,
+    amount_ngn,
+    chain: "CELO",
+    token: token.symbol,
+  });
+  console.log(`\n${r.isError ? "✗ Withdrawal failed" : "✓ Withdrawal submitted"}\n${r.text}`);
+  const ref = r.text.match(/reference[^A-Za-z0-9]*([A-Za-z0-9_-]{8,})/i)?.[1];
+  if (!r.isError && ref) {
+    const s = await callTool("get_payment_status", { api_key: process.env.ABAPAY_API_KEY, reference: ref });
+    console.log(`\nStatus:\n${s.text}`);
+  }
+}
+
 const [cmd, arg, arg2] = process.argv.slice(2);
-const commands: Record<string, () => Promise<void>> = { create, info, link, limit: () => limit(arg), swap: () => swap(arg, arg2) };
+const commands: Record<string, () => Promise<void>> = {
+  create, info, link, limit: () => limit(arg), swap: () => swap(arg, arg2), withdraw,
+};
 const run = commands[cmd ?? ""];
 if (!run) {
-  console.log("Usage: npm run agent-wallet <create|info|link|limit <amount>|swap <CELO|max> [USDT|USDC]>");
+  console.log("Usage: npm run agent-wallet <create|info|link|limit <amount>|swap <CELO|max> [USDT|USDC]|withdraw>");
   process.exit(1);
 }
 run().catch((e) => {
